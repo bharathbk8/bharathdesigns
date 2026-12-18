@@ -1,0 +1,81 @@
+{
+  "brand": "Studio Desk",
+  "networks": [
+    {
+      "name": "studio_desk",
+      "front_man": "studio_desk",
+      "hocon": "./studio_desk.network.json",
+      "description": "Plan a landing page project with Bharath Kumar: services, timing, past work, and a ready-to-send brief.",
+      "tags": [
+        "agentified-website",
+        "design",
+        "freelance",
+        "hire-a-designer"
+      ],
+      "sample_queries": [
+        "What services do you offer, and which one fits a brand that already has a Shopify store?",
+        "I run Kaapi Tales, we sell single-origin coffee. I need a landing page designed and built for a new cold brew launch. I have a logo and product photos.",
+        "Can you finish a design and build if we launch three weeks from today?",
+        "Is my brief good enough to send? What would a designer still ask me?",
+        "Can you design my logo and run my Instagram ads?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "studio_desk",
+    "front_man": "studio_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#111111"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "studio_desk",
+        "front_man": "studio_desk",
+        "aliases": [
+          "studio_desk"
+        ],
+        "url": "studio_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_info",
+      "check_timeline",
+      "get_brief",
+      "update_brief"
+    ]
+  }
+}
