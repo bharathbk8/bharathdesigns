@@ -3,6 +3,8 @@
 // The page needs the mount markup from assistant-section.html.
 // The page object loads first, so the brief works even when the assistant cannot boot.
 import "./js/studio.js";
+// Retries busy OpenRouter free models on others that handle tool calls.
+import "./js/openrouter-fallback.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
