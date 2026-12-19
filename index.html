@@ -17,12 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css">
+<script type="module" src="site.js"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="#main">Bharath Kumar<span>.</span></a>
-  <nav><a href="#work">Work</a><a class="hide-s" href="#services">Services</a><a class="hide-s" href="#about">About</a><a class="btn dark" href="#contact">Let's talk</a></nav>
+  <nav><a href="#work">Work</a><a class="hide-s" href="#services">Services</a><a class="hide-s" href="#desk">Plan a project</a><a class="hide-s" href="#about">About</a><a class="btn dark" href="#contact">Let's talk</a></nav>
 </div></header>
 
 <main id="main">
@@ -81,7 +83,75 @@
     <div class="svc"><h3>UX audit</h3><p class="muted" style="margin:0">A clear look at what's stopping visitors from buying.</p>
       <ul><li>Recorded walkthrough of your site</li><li>Fixes ranked by impact</li><li>Delivered in 2 days</li></ul></div>
   </div>
-  <div class="launch"><b>Get a quote</b><span>Tell me about your brand and what you need, and I'll send a clear quote.</span><a class="btn acc" href="https://wa.me/917395988666?text=Hi%20Bharath%2C%20I%27d%20like%20a%20quote%20for%20a%20landing%20page." target="_blank" rel="noopener">Get a quote on WhatsApp</a></div>
+  <div class="launch"><b>Get a quote</b><span>Tell me about your brand and what you need, and I'll send a clear quote.</span><a class="btn acc" href="#desk">Plan it with the Studio Desk</a></div>
+</div></section>
+
+<section class="sec desk" id="desk" aria-labelledby="desk-heading"><div class="wrap">
+  <div class="head">
+    <div><p class="eyebrow">Studio Desk</p><h2 id="desk-heading">Plan your project in two minutes.</h2></div>
+    <p class="muted desk-intro">Tell the assistant about your brand, or fill in the brief yourself. When it's ready, send it to me on WhatsApp or email and I'll reply within a day with a quote.</p>
+  </div>
+  <div class="desk-grid">
+    <div id="assistant" class="assistant desk-chat" aria-labelledby="assistant-heading">
+      <h3 id="assistant-heading" class="desk-label">Ask the Studio Desk</h3>
+      <p class="assistant-note">The assistant runs in your browser on the AI provider and key you choose in the settings below. Your messages and this page's brief go to that provider. It fills in the brief, and you send it yourself.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still fill in the brief by hand.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <details class="desk-more"><summary>See the agents at work</summary><div data-ns-slot="agents"></div></details>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+
+    <form id="brief-form" class="brief" aria-labelledby="brief-heading" novalidate>
+      <div class="brief-top">
+        <h3 id="brief-heading">Your project brief</h3>
+        <span id="brief-progress" class="brief-progress">0 of 4 essentials</span>
+      </div>
+      <div class="brief-bar" aria-hidden="true"><i id="brief-meter"></i></div>
+      <p id="brief-agent-note" class="brief-agent-note" role="status" hidden></p>
+      <label for="brief-brand">Brand name <b>*</b></label>
+      <input id="brief-brand" name="brand" type="text" autocomplete="organization" maxlength="400" placeholder="Kaapi Tales">
+      <label for="brief-product">What you sell <b>*</b></label>
+      <input id="brief-product" name="product" type="text" maxlength="400" placeholder="Single-origin coffee, delivered">
+      <label for="brief-service">Service <b>*</b></label>
+      <select id="brief-service" name="service">
+        <option value="">Not sure yet</option>
+        <option value="landing_design">Landing page design</option>
+        <option value="design_build">Design + build</option>
+        <option value="ux_audit">UX audit</option>
+      </select>
+      <label for="brief-goal">What the page must do <b>*</b></label>
+      <textarea id="brief-goal" name="goal" rows="2" maxlength="400" placeholder="Launch our cold brew and get first orders"></textarea>
+      <fieldset id="brief-assets">
+        <legend>What you have ready</legend>
+        <label class="tick"><input id="brief-asset-logo" type="checkbox" value="logo"> Logo</label>
+        <label class="tick"><input id="brief-asset-product_photos" type="checkbox" value="product_photos"> Product photos</label>
+        <label class="tick"><input id="brief-asset-copy" type="checkbox" value="copy"> Copy</label>
+        <label class="tick"><input id="brief-asset-brand_colours" type="checkbox" value="brand_colours"> Brand colours</label>
+      </fieldset>
+      <div class="brief-two">
+        <div><label for="brief-deadline">Launch date</label>
+        <input id="brief-deadline" name="deadline" type="date"></div>
+        <div><label for="brief-currentSite">Current website</label>
+        <input id="brief-currentSite" name="currentSite" type="url" maxlength="400" placeholder="https://"></div>
+      </div>
+      <label for="brief-notes">Anything else</label>
+      <textarea id="brief-notes" name="notes" rows="2" maxlength="400"></textarea>
+      <p id="brief-error" class="brief-error" role="alert" hidden></p>
+      <div class="brief-check">
+        <p id="brief-missing">Still needed: Brand name, What you sell, Service, What the page must do.</p>
+        <p id="brief-timeline" data-fit="unknown">Choose a service to see the usual timeline.</p>
+      </div>
+      <div class="btns brief-send">
+        <a id="brief-send-whatsapp" class="btn acc" aria-disabled="true" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <a id="brief-send-email" class="btn" aria-disabled="true">Send by email</a>
+        <button id="brief-clear" class="brief-clear" type="button">Start over</button>
+      </div>
+      <p class="brief-fine">Nothing is sent from this page. The buttons open your own WhatsApp or email with the brief written out.</p>
+    </form>
+  </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
