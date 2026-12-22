@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Review for Jira · Bharath Kumar</title>
+<meta name="description" content="Design Review for Jira adds two design checks to a Jira ticket: one before the build starts, and one before the ticket is closed. A real, working app entered in Atlassian's Codegeist 2026.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Design Review for Jira · Bharath Kumar">
+<meta property="og:description" content="Design Review for Jira adds two design checks to a Jira ticket: one before the build starts, and one before the ticket is closed. A real, working app entered in Atlassian's Codegeist 2026.">
+<meta property="og:image" content="https://bharathbk8.github.io/bharathdesigns/og-image.jpg">
+<meta property="og:url" content="https://bharathbk8.github.io/bharathdesigns/design-review.html">
+<link rel="canonical" href="https://bharathbk8.github.io/bharathdesigns/design-review.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html">Bharath Kumar<span>.</span></a>
+  <nav><a href="index.html#work">Work</a><a class="hide-s" href="index.html#services">Services</a><a class="hide-s" href="index.html#about">About</a><a class="btn dark" href="index.html#contact">Let's talk</a></nav>
+</div></header>
+<main id="main">
+<section class="cs-hero"><div class="wrap">
+  <a class="back" href="index.html#work">← All work</a>
+  <div class="tags"><span>Jira app</span><span>Hackathon entry</span><span>Built with Claude</span></div>
+  <h1>Design Review for Jira: a design check before and after the build</h1>
+  <p class="lead">Developers often build from a Figma link in a Jira ticket. This app checks that the design is ready before the build starts, and that the build matches the design before the ticket is closed.</p>
+  <div class="meta">
+    <div><span>Platform</span><b>Jira Cloud app</b></div>
+    <div><span>Year</span><b>2026</b></div>
+    <div><span>My role</span><b>Direction and review</b></div>
+    <div><span>Status</span><b>Working app, entered in Codegeist 2026</b></div>
+  </div>
+  <div class="btns" style="margin-top:32px"><a class="btn dark" href="https://youtu.be/3d_oSf7HhX4" target="_blank" rel="noopener">Watch the 3-minute demo</a></div>
+</div></section>
+
+<div class="wrap">
+  <figure class="figure"><div class="frame scroll" tabindex="0" role="region" aria-label="Design review panel screenshot"><img src="img/review-panel.webp" alt="Design review panel on a Jira ticket: readiness 76 out of 100, a Figma link, and a checklist with the error state still open" width="1610" height="1040" decoding="async"></div>
+    <figcaption>The panel sits on the ticket itself, with the Figma link, a readiness score and the checklist. All screens here show a demo project with sample data.</figcaption></figure>
+
+  <div class="cs-body"><h2>The problem</h2><div>
+    <p>A Figma link tells a developer where the design is. It doesn't tell them whether the error state exists, whether the text is readable, or whether anyone will compare the finished build with the design.</p>
+    <div class="stats">
+      <div><b>33%</b><span>of designers and developers surveyed call the process smooth</span></div>
+      <div><b>51%</b><span>in the same survey say rework is required often</span></div>
+      <div><b>83.9%</b><span>of the top million home pages have low-contrast text</span></div>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:14px">Published research, not my own: <a href="https://www.telerik.com/docs/default-source/whitepapers/state-of-designer-developer-collaboration-2024_telerik.pdf" target="_blank" rel="noopener">Progress, 2024 (222 people)</a> and <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener">WebAIM Million, 2026</a>.</p>
+  </div></div>
+
+  <div class="cs-body"><h2>My part</h2><div><ul>
+    <li>Chose the idea to build: a design review that lives inside the Jira ticket.</li>
+    <li>Decided when it was good enough to go live, and reviewed it on a real Jira site.</li>
+    <li>Entered it in Codegeist 2026, Atlassian's app hackathon, as a solo entrant.</li>
+  </ul>
+  <p style="margin-top:16px">I built it with Claude, an AI assistant, which wrote the code and drafted the screens and wording. It was my first Jira app.</p></div></div>
+
+  <div class="cs-body"><h2>Two gates</h2><div>
+    <p>A team adds these two rules to its Jira workflow.</p>
+    <p><b>Design must be ready.</b> There are 27 checks across states, responsive layouts, accessibility, tokens, copy and edge cases. While checks are open, Jira won't move the ticket to In Progress.</p>
+    <p><b>Build must match design.</b> After the build, the designer runs 8 checks against the Figma frames. Until they pass, Jira won't move the ticket to Done.</p>
+    <p>Each message says what is missing and where to fix it, so nobody has to ask why a ticket is stuck.</p>
+  </div></div>
+
+  <figure class="figure"><div class="gates"><img src="img/review-gate1.webp" alt="Jira message: Design isn't ready for development yet. 6 of 27 checks still open. 1 check needs a fix. Fix it in the Design review panel on DES-2." width="554" height="194" decoding="async" loading="lazy"><img src="img/review-gate2.webp" alt="Jira message: The build hasn't passed design QA yet. 2 build checks failed design QA. Fix it in the Design review panel on DES-6." width="554" height="194" decoding="async" loading="lazy"></div>
+    <figcaption>What people see when they try to move a ticket too early: before the build, and before Done.</figcaption></figure>
+
+  <figure class="figure"><div class="frame scroll" tabindex="0" role="region" aria-label="Build checks screenshot"><img src="img/review-build.webp" alt="Build matches design checklist with 6 of 8 passed; two failed checks each have a note saying what is wrong" width="1592" height="677" decoding="async" loading="lazy"></div>
+    <figcaption>Checking the build. A failed check says exactly what's different.</figcaption></figure>
+
+  <div class="cs-body"><h2>Key screens</h2><div><ul>
+    <li><b>Send it back:</b> a failed check can become a sub-task or a comment for the developer.</li>
+    <li><b>Design QA gate:</b> one page for the whole project, showing what's ready, what keeps failing and which tickets moved ahead too soon.</li>
+    <li><b>Design QA Reviewer:</b> an agent inside Jira's AI assistant, Rovo. Ask what's blocking a ticket, or have it check a colour pair. It asks before it changes anything.</li>
+  </ul></div></div>
+
+  <figure class="figure"><div class="gates"><img src="img/review-sendback.webp" alt="What doesn't match? dialog with a note about a missing loading state and options to create a sub-task, add a comment or just record it" width="836" height="484" decoding="async" loading="lazy"><img src="img/review-agent.webp" alt="Design QA Reviewer agent says the ticket is not ready, lists the blockers, and finds a colour pair at 3.08 to 1, below the 4.5 to 1 body text needs" width="590" height="658" decoding="async" loading="lazy"></div>
+    <figcaption>Sending a failed check back, and asking the agent what's blocking a ticket.</figcaption></figure>
+
+  <figure class="figure"><div class="frame scroll" tabindex="0" role="region" aria-label="Design QA gate page screenshot"><img src="img/review-project.webp" alt="Design QA gate page with tiles for tickets ready for development, builds passing, rework, and a warning that 2 issues need a second look" width="1800" height="590" decoding="async" loading="lazy"></div>
+    <figcaption>The project page. These numbers come from sample tickets made for the demo.</figcaption></figure>
+
+  <div class="cs-body"><h2>Design choices</h2><div>
+    <p>The app uses Atlassian's own components, so it looks like part of Jira and follows its light and dark themes. Every check says why it matters, and each accessibility check names the WCAG 2.2 rule behind it. Finished sections fold away, so what's left is easy to find.</p>
+    <p>Warnings use plain words. When the project page flags tickets that moved ahead too soon, it says "2 issues need a second look" and gives the reason for each one.</p>
+  </div></div>
+
+  <div class="next"><a class="back" style="margin:0" href="unus.html">← Unus</a><a class="btn dark" href="zuvafit.html">Next: ZuvaFit →</a></div>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 Bharath Kumar</span><a href="index.html">Home</a></div></footer>
+</body></html>

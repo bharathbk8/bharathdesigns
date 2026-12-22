@@ -59,6 +59,7 @@ export const STUDIO = {
   work: [
     { title: "Carlo Rino: a calmer, easier handbag store", kind: "E-commerce home page concept (unofficial)", team: "Solo", link: "carlo-rino.html" },
     { title: "Unus: one app for every smart device at home", kind: "Mobile app, 48-hour UI/UX hackathon winner", team: "Team of 4", link: "unus.html" },
+    { title: "Design Review for Jira: a design check before and after the build", kind: "Jira app, Codegeist 2026 hackathon entry", team: "Direction and review by Bharath, built with Claude", link: "design-review.html" },
     { title: "ZuvaFit: a fitness app that keeps your day in one place", kind: "Mobile app, Design-O-Thon winner", team: "Team of 3", link: "zuvafit.html" },
     { title: "1Track: a simple app for teams that sell in the field", kind: "Mobile app, product design", team: "Solo", link: "onetrack.html" },
   ],
