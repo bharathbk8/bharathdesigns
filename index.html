@@ -18,7 +18,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="play.css">
 <script type="module" src="site.js"></script>
+<script type="module" src="play.js"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -30,7 +32,7 @@
 <main id="main">
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Landing pages that make small brands look big.</h1>
+    <h1>Landing pages that make small brands look <span class="stretch" id="stretch">big.</span></h1>
     <p class="lead">I'm Bharath, a UI designer in Chennai. I design and build landing pages for D2C brands, so your product looks as good online as it does in hand.</p>
     <div class="btns"><a class="btn dark" href="#work">See my work</a><a class="btn" href="#contact">Book a 15-min call</a></div>
     <div class="avail"><i></i>Taking 2 new projects this January</div>
@@ -163,6 +165,21 @@
     <div class="step"><div class="n">Step 3</div><h3>Design</h3><p>Desktop and mobile in Figma, with two rounds of changes.</p></div>
     <div class="step"><div class="n">Step 4</div><h3>Launch</h3><p>Built in Framer or code and live on your domain, plus a short handover video.</p></div>
   </div>
+  <figure class="reveal" id="reveal">
+    <div class="reveal-frame">
+      <img src="img/carlo-home.webp" alt="Finished design of the Carlo Rino home page: campaign banner above a product grid" width="1172" height="882" decoding="async" loading="lazy">
+      <svg class="wire" viewBox="0 0 1172 882" aria-hidden="true">
+        <rect class="paper" width="1172" height="882"/>
+        <g class="line"><path d="M0 65h1172v450h-1172zl1172 450m0 -450l-1172 450"/><rect x="39" y="552" width="377" height="295" rx="4"/><rect x="441" y="552" width="376" height="295" rx="4"/><rect x="836" y="556" width="155" height="126" rx="4"/><rect x="999" y="556" width="155" height="126" rx="4"/><rect x="836" y="716" width="155" height="132" rx="4"/><rect x="999" y="716" width="155" height="132" rx="4"/><path d="M78 612h300v205h-300zl300 205m0 -205l-300 205"/><path d="M480 612h300v205h-300zl300 205m0 -205l-300 205"/><path d="M872 598h82v76h-82zl82 76m0 -76l-82 76"/><path d="M1036 598h82v76h-82zl82 76m0 -76l-82 76"/><path d="M850 744h126v90h-126zl126 90m0 -90l-126 90"/><path d="M1014 744h126v90h-126zl126 90m0 -90l-126 90"/></g>
+        <g class="bar"><rect x="41" y="33" width="116" height="16" rx="8"/><rect x="338" y="35" width="41" height="12" rx="6"/><rect x="446" y="35" width="64" height="12" rx="6"/><rect x="577" y="35" width="62" height="12" rx="6"/><rect x="705" y="35" width="37" height="12" rx="6"/><circle cx="1010" cy="41" r="9"/><circle cx="1048" cy="41" r="9"/><circle cx="1085" cy="41" r="9"/><circle cx="1123" cy="41" r="9"/><rect x="40" y="102" width="256" height="30" rx="15"/><rect x="40" y="146" width="234" height="12" rx="6"/><rect x="112" y="166" width="90" height="12" rx="6"/><rect x="54" y="568" width="210" height="12" rx="6"/><rect x="458" y="568" width="210" height="12" rx="6"/><rect x="846" y="568" width="90" height="10" rx="5"/><rect x="1010" y="568" width="90" height="10" rx="5"/><rect x="842" y="724" width="120" height="10" rx="5"/><rect x="1006" y="724" width="120" height="10" rx="5"/></g>
+        <g class="note"><rect x="466" y="262" width="240" height="56" rx="28"/><text x="586" y="298">Campaign photo</text></g>
+      </svg>
+      <span class="reveal-tag left" aria-hidden="true">Structure</span><span class="reveal-tag right" aria-hidden="true">Design</span>
+      <input class="scrub-input" id="reveal-input" type="range" min="0" max="100" value="50" aria-label="Compare the page structure with the finished design">
+      <span class="reveal-line" aria-hidden="true"><i></i></span>
+    </div>
+    <figcaption>Drag to go from structure to design. Carlo Rino home page, unofficial concept.</figcaption>
+  </figure>
 </div></section>
 
 <section class="sec soft" id="about"><div class="wrap about">
@@ -177,6 +194,15 @@
       <div><b>2×</b><span>First prize at UI/UX hackathons</span></div>
       <div><b>140.6</b><span>Full Ironman finisher, plus two 70.3s</span></div>
       <div><b>1 day</b><span>To reply to every message</span></div>
+    </div>
+    <div class="race-line" id="race-line" hidden>
+      <div class="race-top"><b id="race-miles">0.0</b><span id="race-leg">Drag the dot to cover a full Ironman</span></div>
+      <div class="race-track">
+        <svg viewBox="0 0 600 84" aria-hidden="true"><g class="road"></g><g class="done"></g><path class="flag" d="M584 58V18h-22l6 8-6 8h22"/></svg>
+        <input class="scrub-input" id="race-input" type="range" min="0" max="100" step="0.5" value="0" aria-label="Move along the Ironman course">
+        <i class="race-dot" aria-hidden="true"></i>
+      </div>
+      <div class="race-legs" aria-hidden="true"><span>Swim 2.4 mi</span><span>Bike 112 mi</span><span>Run 26.2 mi</span></div>
     </div>
   </div>
 </div></section>
