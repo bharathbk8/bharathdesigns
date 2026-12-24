@@ -1,0 +1,57 @@
+/* Playful moments: stretchy headline word, structure-to-design slider, Ironman course.
+   Behaviour is in play.js. Everything reads normally without it. */
+
+/* Range inputs stay in the page for keyboards and screen readers; play.js handles dragging. */
+.scrub-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+
+/* 1. Headline: drag "big." to make it bigger */
+.stretch{position:relative;display:inline-block;white-space:nowrap}
+.stretch-word{position:relative;display:inline-block}
+.stretch.on{cursor:nwse-resize;user-select:none;-webkit-user-select:none}
+.stretch-box{position:absolute;inset:0 -8px -.1em;border:2px solid var(--acc);opacity:0;transition:opacity .2s;pointer-events:none}
+.stretch:hover .stretch-box,.stretch.show .stretch-box{opacity:1}
+.stretch-grip{position:absolute;right:-29px;bottom:calc(-.1em - 21px);width:44px;height:44px;touch-action:none;cursor:nwse-resize}
+.stretch-grip::after{content:"";position:absolute;inset:15px;background:#fff;border:2px solid var(--acc);border-radius:2px;transition:transform .15s}
+.stretch-grip:hover::after,.stretch.held .stretch-grip::after{transform:scale(1.25)}
+.stretch-size{position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);background:var(--acc-ink);color:#fff;font:600 13px/1 Inter,sans-serif;letter-spacing:0;padding:6px 8px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.stretch.held .stretch-size{opacity:1}
+.stretch.held{z-index:2}
+
+/* 2. Structure to design */
+.reveal{--at:50%;margin:clamp(40px,6vw,64px) 0 0}
+.reveal-frame{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;aspect-ratio:1172/700;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.reveal-frame img,.wire{position:absolute;left:0;top:0;width:100%;height:auto}
+.reveal-frame img{transform:scale(1.008);pointer-events:none}
+.wire{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.wire .paper{fill:#fff}
+.wire .line{fill:none;stroke:#b9b9b6;stroke-width:1.5}
+.wire .bar{fill:#cfcfcb}
+.wire .note rect{fill:#fff;stroke:#b9b9b6;stroke-width:1.5}
+.wire .note text{font:500 22px Inter,sans-serif;fill:#6b6b6b;text-anchor:middle}
+.reveal-line{position:absolute;top:0;bottom:0;left:var(--at);width:2px;margin-left:-1px;background:var(--acc);pointer-events:none}
+.reveal-line i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7'/%3E%3C/svg%3E")}
+.scrub-input:focus-visible~.reveal-line i,.scrub-input:focus-visible~.race-dot{outline:3px solid var(--ink);outline-offset:3px}
+.reveal-tag{position:absolute;bottom:16px;padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;transition:opacity .2s;pointer-events:none}
+.reveal-tag.left{left:16px}.reveal-tag.right{right:16px}
+.reveal[data-side=design] .left,.reveal[data-side=structure] .right{opacity:0}
+.reveal figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+@media(max-width:560px){.reveal-frame{aspect-ratio:1172/882}.reveal-tag{bottom:10px;font-size:13px}.reveal-tag.left{left:10px}.reveal-tag.right{right:10px}}
+
+/* 3. Ironman course */
+.race-line{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.race-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.race-top b{font-family:"Inter Tight";font-size:44px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:2.5em}
+.race-top span{color:var(--mute);font-size:16px}
+.race-track{position:relative;margin-top:8px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.race-track svg{display:block;width:100%;height:auto;overflow:visible}
+.race-track path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.road path{stroke:#c9c9c5}
+.done path{stroke:var(--acc)}
+.race-track .run{stroke-dasharray:1 9}
+.race-track .flag{stroke:#8a8a86;stroke-width:2;transition:stroke .2s,fill .2s}
+.finished .race-track .flag{stroke:var(--acc);fill:var(--acc)}
+.race-dot{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px #ff4a1c2e;pointer-events:none}
+.race-legs{display:grid;grid-template-columns:18fr 48fr 31fr 3fr;font-size:14px;color:var(--mute)}
+.race-legs span:nth-child(n+2){padding-left:4px}
+.race-legs .now{color:var(--ink);font-weight:600}
+@media(max-width:560px){.race-legs{font-size:13px;grid-template-columns:28fr 38fr 34fr}}
